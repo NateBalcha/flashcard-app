@@ -2,10 +2,10 @@ services:
   # our postgreSQL database
   db:
     # the latest docker image postgres
-    image: postgres.latest
+    image: postgres:17
     # 5432 is the default postgreSQL port
     ports:
-      - "5432:5432"
+      - "5433:5432"
 
     # if we accidentally kill a running container, Docker compose will restart it.
     restart: always
@@ -13,4 +13,4 @@ services:
     # The PostgreSql Docker container uses environment variable to read configuration, here we set password
     # DO not store plane password here
     environment:
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
