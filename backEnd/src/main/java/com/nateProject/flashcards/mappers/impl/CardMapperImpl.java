@@ -7,7 +7,7 @@ import com.nateProject.flashcards.mappers.CardMapper;
 public class CardMapperImpl implements CardMapper {
 
     @Override
-    public Card fromDto(CardDto cardDto){
+    public Card fromDto(CardDto cardDto){  // data that is stored in the database. not seen by FE
         return new Card(
                 cardDto.id(),
                 cardDto.word(),
@@ -19,7 +19,7 @@ public class CardMapperImpl implements CardMapper {
     }
 
     @Override
-    public CardDto toDto(Card card) {
+    public CardDto toDto(Card card) { // data that travels from FE to BE
         return new  CardDto(
                 card.getId(),
                 card.getWord(),
